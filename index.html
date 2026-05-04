@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>6.3 The Moon – Grade 3 Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#2B1B6B;--indigo2:#3D2E8A;
+  --teal:#00A896;--teal2:#007A6E;
+  --coral:#FF5733;--coral2:#C43C18;
+  --mustard:#F5C518;--mustard2:#C9A010;
+  --cream:#FFF8E0;--cream2:#F0E8C8;
+  --ink:#12092E;--green:#27AE60;--red:#C0392B;
+  --white:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%}
+body{
+  display:flex;height:100%;
+  background:var(--indigo);
+  font-family:'Nunito',sans-serif;
+  overflow:hidden;
+}
+
+/* ─── STAR FIELD ─── */
+#starfield{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{
+  position:absolute;
+  background:var(--mustard);
+  clip-path:polygon(50% 0%,55% 44%,100% 50%,55% 56%,50% 100%,45% 56%,0% 50%,45% 44%);
+  opacity:0.85;
+  animation:twinkle var(--td,2s) ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:0.4;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
+
+/* ─── SIDEBAR ─── */
+#sidebar{
+  width:188px;min-width:188px;
+  background:linear-gradient(170deg,var(--coral) 0%,var(--coral2) 100%);
+  border-right:4px solid var(--ink);
+  display:flex;flex-direction:column;
+  overflow-y:auto;z-index:10;
+  box-shadow:5px 0 16px rgba(0,0,0,0.45);
+}
+.sb-head{
+  padding:16px 12px 12px;
+  border-bottom:3px solid var(--ink);
+  text-align:center;background:rgba(0,0,0,0.18);
+}
+.sb-rocket{font-size:2.4rem;line-height:1;filter:drop-shadow(2px 2px 0 var(--ink))}
+.sb-unit{
+  font-family:'Fredoka One',cursive;
+  font-size:0.68rem;color:rgba(255,255,255,0.8);
+  letter-spacing:1.5px;text-transform:uppercase;margin-top:4px;
+}
+.sb-name{
+  font-family:'Fredoka One',cursive;
+  font-size:0.98rem;color:#fff;line-height:1.2;margin-top:3px;
+}
+.nav-list{list-style:none;padding:10px 8px;flex:1;display:flex;flex-direction:column;gap:6px}
+.nav-btn{
+  display:flex;align-items:center;gap:7px;
+  padding:11px 10px;border-radius:14px;
+  border:3px solid var(--ink);
+  background:rgba(255,255,255,0.12);
+  color:#fff;font-family:'Fredoka One',cursive;
+  font-size:0.88rem;cursor:pointer;
+  transition:background .18s,transform .1s;
+  text-align:left;width:100%;
+}
+.nav-btn:hover{background:rgba(255,255,255,0.28);transform:scale(1.03)}
+.nav-btn.active{background:var(--mustard);color:var(--ink);box-shadow:0 3px 8px rgba(0,0,0,0.35)}
+.nav-icon{font-size:1.25rem;line-height:1;flex-shrink:0}
+.nav-label{flex:1;line-height:1.2}
+.nav-dot{
+  width:13px;height:13px;border-radius:50%;flex-shrink:0;
+  background:rgba(255,255,255,0.25);border:2px solid rgba(255,255,255,0.5);
+  transition:background .3s,border-color .3s;
+}
+.nav-dot.done{background:#2ECC71;border-color:#1A9E50;box-shadow:0 0 6px #2ECC71}
+
+/* ─── MAIN ─── */
+#main{
+  flex:1;min-height:0;
+  overflow-y:scroll;
+  overscroll-behavior-y:contain;
+  scroll-behavior:smooth;
+  padding:24px 22px 120px;
+  position:relative;z-index:1;
+}
+
+/* ─── SECTION ─── */
+.section{display:none}
+.section.active{display:block}
+
+.sec-tag{
+  display:inline-block;
+  background:var(--teal);color:#fff;
+  font-family:'Fredoka One',cursive;
+  font-size:0.72rem;letter-spacing:1.8px;text-transform:uppercase;
+  padding:3px 12px;border-radius:20px;border:2px solid var(--ink);
+  margin-bottom:8px;
+}
+.sec-title{
+  font-family:'Fredoka One',cursive;font-size:2.2rem;
+  color:var(--mustard);text-shadow:3px 3px 0 var(--ink);
+  margin-bottom:4px;line-height:1.1;
+}
+.sec-intro{color:rgba(255,255,255,0.78);font-size:0.95rem;margin-bottom:20px;max-width:640px}
+
+/* ─── CARD ─── */
+.card{
+  background:var(--cream);border:4px solid var(--ink);
+  border-radius:20px;padding:20px 22px;margin-bottom:20px;
+  box-shadow:6px 6px 0 var(--ink);position:relative;
+  /* dry-brush texture */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeBlend in='SourceGraphic' mode='multiply'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+.card-title{
+  font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--indigo);
+  margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.card-title .ct-icon{
+  width:34px;height:34px;border-radius:10px;border:3px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.ct-teal{background:var(--teal);color:#fff}
+.ct-mustard{background:var(--mustard);color:var(--ink)}
+.ct-coral{background:var(--coral);color:#fff}
+.ct-indigo{background:var(--indigo);color:#fff}
+
+.card-body{font-size:0.93rem;color:#333;line-height:1.65}
+.card-body p{margin-bottom:8px}
+
+.kw{color:var(--coral2);font-weight:800;font-style:italic}
+.kw-teal{color:var(--teal2);font-weight:800}
+.kw-indigo{color:var(--indigo2);font-weight:800}
+
+.info-pill{
+  display:inline-block;background:var(--teal);color:#fff;
+  font-family:'Fredoka One',cursive;font-size:0.82rem;
+  padding:3px 12px;border-radius:20px;border:2px solid var(--ink);
+  margin:0 2px 4px;
+}
+
+/* ─── DIAGRAM: MOONRISE ARC ─── */
+#arc-diagram{width:100%;max-width:560px;display:block;margin:0 auto 6px}
+
+/* Moon arc animation */
+#arc-moon{
+  animation:arcMove 6s ease-in-out infinite;
+  transform-origin:280px 180px;
+}
+@keyframes arcMove{
+  0%{transform:rotate(-75deg)}
+  50%{transform:rotate(0deg)}
+  100%{transform:rotate(75deg)}
+}
+
+/* ─── QUIZ ─── */
+.quiz-wrap{margin-top:14px}
+.quiz-q{
+  font-family:'Fredoka One',cursive;font-size:1.08rem;color:var(--indigo2);
+  margin-bottom:10px;
+}
+.choices{display:flex;flex-direction:column;gap:8px}
+.ch-btn{
+  padding:12px 16px;border:3px solid var(--ink);border-radius:14px;
+  background:#fff;font-family:'Nunito',sans-serif;font-size:0.93rem;
+  font-weight:700;color:var(--ink);cursor:pointer;text-align:left;
+  transition:background .15s,transform .1s;
+}
+.ch-btn:hover:not(:disabled){background:var(--mustard);transform:translateX(5px)}
+.ch-btn.correct{background:#AAFCD4;border-color:#1A9E50;color:#0E4D28;cursor:default}
+.ch-btn.incorrect{background:#FFCDD2;border-color:var(--red);color:#7B1F1F}
+.ch-btn:disabled{cursor:default}
+.quiz-fb{
+  min-height:30px;margin-top:8px;font-weight:700;font-size:0.92rem;
+  display:flex;align-items:center;gap:6px;
+  font-family:'Fredoka One',cursive;
+}
+.quiz-fb.ok{color:#1A9E50}
+.quiz-fb.no{color:var(--red)}
+
+.retry-btn{
+  margin-top:8px;padding:7px 18px;
+  border:3px solid var(--ink);border-radius:12px;
+  background:var(--mustard);color:var(--ink);
+  font-family:'Fredoka One',cursive;font-size:0.88rem;
+  cursor:pointer;transition:transform .1s;display:none;
+}
+.retry-btn:hover{transform:scale(1.05)}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-7px)}40%{transform:translateX(7px)}
+  60%{transform:translateX(-4px)}80%{transform:translateX(4px)}
+}
+.shake{animation:shake .4s ease}
+
+/* ─── COMPLETE BANNER ─── */
+.done-banner{
+  display:none;background:var(--green);color:#fff;
+  border:4px solid var(--ink);border-radius:16px;
+  padding:12px 18px;margin-top:14px;
+  font-family:'Fredoka One',cursive;font-size:1.1rem;
+  box-shadow:4px 4px 0 var(--ink);
+  text-align:center;
+}
+
+/* ─── NEXT BUTTON ─── */
+.next-btn{
+  display:none;margin-top:14px;padding:13px 28px;
+  border:4px solid var(--ink);border-radius:16px;
+  background:var(--teal);color:#fff;
+  font-family:'Fredoka One',cursive;font-size:1.05rem;
+  cursor:pointer;box-shadow:4px 4px 0 var(--ink);
+  transition:transform .1s,box-shadow .1s;
+}
+.next-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.next-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+
+/* ─── MODEL IT SVG ─── */
+#model-svg{width:100%;max-width:500px;display:block;margin:10px auto}
+
+/* ─── MOON DIARY TABLE ─── */
+.diary-table{width:100%;border-collapse:collapse;font-size:0.82rem;margin-top:10px}
+.diary-table th{
+  background:var(--indigo);color:var(--mustard);
+  font-family:'Fredoka One',cursive;font-size:0.82rem;
+  padding:6px 4px;border:2px solid var(--ink);text-align:center;
+}
+.diary-table td{
+  border:2px solid var(--ink);padding:4px;text-align:center;
+  background:#fff;vertical-align:middle;
+  font-size:0.78rem;color:#333;font-weight:700;
+}
+.diary-table td.row-label{
+  background:var(--indigo2);color:#fff;
+  font-family:'Fredoka One',cursive;font-size:0.8rem;
+  writing-mode:vertical-rl;text-orientation:mixed;
+  transform:rotate(180deg);padding:8px 4px;
+}
+.diary-table td.filled{background:#E8F5E9}
+.diary-table td.phase-pick{
+  cursor:pointer;background:#FFF9E6;
+  transition:background .15s;
+  min-width:64px;
+}
+.diary-table td.phase-pick:hover{background:var(--mustard)}
+.diary-table td.phase-done{background:#AAFCD4;cursor:default}
+.diary-table td.time-cell{font-size:0.7rem;color:#555;font-weight:400}
+
+.phase-mini-svg{display:block;margin:2px auto;width:36px;height:36px}
+
+/* ─── CHECKLIST ─── */
+.check-list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.check-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;border:3px solid var(--ink);border-radius:14px;
+  background:#fff;cursor:pointer;
+  transition:background .2s,transform .1s;
+  font-size:0.93rem;font-weight:700;color:var(--ink);
+}
+.check-item:hover{background:var(--mustard);transform:scale(1.02)}
+.check-item.ticked{background:#AAFCD4;border-color:#1A9E50}
+.check-box{
+  width:28px;height:28px;border-radius:8px;border:3px solid var(--ink);
+  background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;transition:background .2s;
+}
+.check-item.ticked .check-box{background:#1A9E50;color:#fff}
+
+.score-banner{
+  display:none;margin-top:16px;padding:16px;
+  border:4px solid var(--ink);border-radius:18px;
+  background:linear-gradient(135deg,var(--mustard),var(--coral));
+  color:var(--ink);font-family:'Fredoka One',cursive;font-size:1.3rem;
+  text-align:center;box-shadow:6px 6px 0 var(--ink);
+  animation:pulseBanner 1.2s ease-in-out infinite alternate;
+}
+@keyframes pulseBanner{
+  from{transform:scale(1);box-shadow:6px 6px 0 var(--ink)}
+  to{transform:scale(1.02);box-shadow:8px 8px 0 var(--ink)}
+}
+
+/* ─── TOAST ─── */
+#toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--ink);color:var(--mustard);
+  font-family:'Fredoka One',cursive;font-size:1rem;
+  padding:10px 24px;border-radius:30px;border:3px solid var(--mustard);
+  z-index:9999;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .3s;
+  opacity:0;white-space:nowrap;pointer-events:none;
+}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ─── DIVIDER ─── */
+.retro-divider{
+  border:none;border-top:3px dashed var(--mustard2);
+  opacity:0.35;margin:16px 0;
+}
+
+/* ─── EXPERIMENT STEPS ─── */
+.steps-list{
+  list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:8px;
+}
+.step{
+  display:flex;align-items:flex-start;gap:10px;
+  background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 12px;
+}
+.step-num{
+  width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);
+  background:var(--coral);color:#fff;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fredoka One',cursive;font-size:0.88rem;
+}
+.step-text{font-size:0.9rem;color:#333;line-height:1.5}
+
+/* ─── SUPPLIES BOX ─── */
+.supplies{
+  background:linear-gradient(135deg,#E8F4F8,#D0EFF7);
+  border:3px solid var(--teal);border-radius:12px;
+  padding:12px 15px;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+  font-family:'Fredoka One',cursive;font-size:0.92rem;color:var(--teal2);
+}
+
+/* ─── CARD HOVER ─── */
+.card{transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-1px,-1px);box-shadow:8px 8px 0 var(--ink)}
+
+/* ─── RETRO BADGE ─── */
+.retro-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--mustard);color:var(--ink);
+  border:3px solid var(--ink);border-radius:30px;
+  font-family:'Fredoka One',cursive;font-size:0.82rem;
+  padding:4px 14px 4px 8px;margin-bottom:12px;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.retro-badge .rb-icon{font-size:1.1rem}
+
+/* ─── ENQUIRY CALLOUT ─── */
+.enquiry-box{
+  background:linear-gradient(135deg,#2B1B6B,#3D2E8A);
+  border:4px solid var(--mustard);border-radius:16px;
+  padding:14px 18px;margin-bottom:14px;
+  color:#fff;font-style:italic;font-size:0.92rem;
+  box-shadow:5px 5px 0 var(--mustard2);
+}
+#main::-webkit-scrollbar{width:8px}
+#main::-webkit-scrollbar-track{background:rgba(0,0,0,0.2)}
+#main::-webkit-scrollbar-thumb{background:var(--coral);border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- ── STAR FIELD ── -->
+<div id="starfield"></div>
+
+<!-- ── SIDEBAR ── -->
+<nav id="sidebar">
+  <div class="sb-head">
+    <div class="sb-rocket">🚀</div>
+    <div class="sb-unit">Unit 6 · Page 170–172</div>
+    <div class="sb-name">The Moon</div>
+  </div>
+  <ul class="nav-list" id="navList">
+    <li>
+      <button class="nav-btn active" onclick="navigate(0)">
+        <span class="nav-icon">🌅</span>
+        <span class="nav-label">Moonrise &amp; Moonset</span>
+        <span class="nav-dot" id="dot0"></span>
+      </button>
+    </li>
+    <li>
+      <button class="nav-btn" onclick="navigate(1)">
+        <span class="nav-icon">🔭</span>
+        <span class="nav-label">Model It!</span>
+        <span class="nav-dot" id="dot1"></span>
+      </button>
+    </li>
+    <li>
+      <button class="nav-btn" onclick="navigate(2)">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">Moon Diary</span>
+        <span class="nav-dot" id="dot2"></span>
+      </button>
+    </li>
+    <li>
+      <button class="nav-btn" onclick="navigate(3)">
+        <span class="nav-icon">⭐</span>
+        <span class="nav-label">I Can Do It!</span>
+        <span class="nav-dot" id="dot3"></span>
+      </button>
+    </li>
+  </ul>
+</nav>
+
+<!-- ── MAIN ── -->
+<main id="main">
+
+  <!-- ══════════════════════════════════════
+       SECTION 0 · MOONRISE & MOONSET
+  ══════════════════════════════════════ -->
+  <section class="section active" id="sec0">
+    <div class="sec-tag">Section 1</div>
+    <h1 class="sec-title">Moonrise &amp; Moonset</h1>
+    <p class="sec-intro">Watch the Moon travel across the sky — then find out the big secret behind WHY it moves!</p>
+
+    <!-- Animated Arc Diagram -->
+    <div class="card">
+      <div class="card-title">
+        <div class="ct-icon ct-indigo">🌙</div>
+        The Moon's Journey Across the Sky
+      </div>
+      <svg id="arc-diagram" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sky gradient -->
+        <defs>
+          <radialGradient id="skyGrad" cx="50%" cy="100%" r="80%">
+            <stop offset="0%" stop-color="#3D2E8A"/>
+            <stop offset="100%" stop-color="#2B1B6B"/>
+          </radialGradient>
+          <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFDE0" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#FFFDE0" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="560" height="200" rx="14" fill="url(#skyGrad)" stroke="#12092E" stroke-width="3"/>
+        <!-- ground line -->
+        <rect x="0" y="165" width="560" height="35" rx="0" fill="#1A5E20"/>
+        <rect x="0" y="165" width="560" height="4" fill="#12092E"/>
+        <!-- small bushes -->
+        <ellipse cx="80" cy="165" rx="35" ry="14" fill="#2E7D32"/>
+        <ellipse cx="80" cy="162" rx="25" ry="10" fill="#388E3C"/>
+        <ellipse cx="470" cy="165" rx="32" ry="13" fill="#2E7D32"/>
+        <ellipse cx="470" cy="162" rx="22" ry="9" fill="#388E3C"/>
+        <!-- arc path (dashed) -->
+        <path d="M 50 165 Q 280 -20 510 165" fill="none" stroke="#F5C518" stroke-width="2.5" stroke-dasharray="8 5" opacity="0.5"/>
+        <!-- EAST label -->
+        <rect x="8" y="142" width="56" height="22" rx="8" fill="#FF5733" stroke="#12092E" stroke-width="2"/>
+        <text x="36" y="157" font-family="Fredoka One,cursive" font-size="12" fill="#fff" text-anchor="middle">EAST</text>
+        <!-- WEST label -->
+        <rect x="496" y="142" width="56" height="22" rx="8" fill="#00A896" stroke="#12092E" stroke-width="2"/>
+        <text x="524" y="157" font-family="Fredoka One,cursive" font-size="12" fill="#fff" text-anchor="middle">WEST</text>
+        <!-- Animated moon group – orbits along the arc -->
+        <g id="arc-moon-group">
+          <!-- glow -->
+          <circle r="28" fill="url(#moonGlow)"/>
+          <!-- moon body -->
+          <circle r="18" fill="#D4CC94" stroke="#12092E" stroke-width="2.5"/>
+          <!-- craters -->
+          <circle cx="-5" cy="-5" r="5" fill="#B8B076" stroke="#12092E" stroke-width="1.5"/>
+          <circle cx="-5" cy="-5" r="3.2" fill="#CAC282"/>
+          <circle cx="7" cy="4" r="3.5" fill="#B8B076" stroke="#12092E" stroke-width="1.5"/>
+          <circle cx="7" cy="4" r="2.2" fill="#CAC282"/>
+          <circle cx="-2" cy="8" r="2.8" fill="#B8B076" stroke="#12092E" stroke-width="1.5"/>
+          <circle cx="-2" cy="8" r="1.8" fill="#CAC282"/>
+          <circle cx="5" cy="-9" r="2.2" fill="#B8B076" stroke="#12092E" stroke-width="1.5"/>
+          <circle cx="5" cy="-9" r="1.3" fill="#CAC282"/>
+        </g>
+        <!-- Arrow labels -->
+        <text x="195" y="58" font-family="Fredoka One,cursive" font-size="11" fill="#F5C518" opacity="0.9" transform="rotate(-18,195,58)">rises here →</text>
+        <text x="330" y="42" font-family="Fredoka One,cursive" font-size="11" fill="#F5C518" opacity="0.9" transform="rotate(18,330,42)">← sets here</text>
+      </svg>
+      <p style="text-align:center;color:#555;font-size:0.8rem;font-style:italic">Watch the Moon rise in the <strong>East</strong> and set in the <strong>West</strong>!</p>
+    </div>
+
+    <!-- Info text -->
+    <div class="card">
+      <div class="card-title"><div class="ct-icon ct-teal">📖</div>Why Does the Moon Move?</div>
+      <div class="card-body">
+        <p>The Moon rises in the <span class="kw">east</span>, moves across the sky, and sets in the <span class="kw">west</span> — just like the Sun!</p>
+        <p>But here is the big secret: <strong>the Moon is NOT moving across the sky</strong>. It only looks that way because the <span class="kw-teal">Earth is turning</span>. We call this <span class="kw">rotating</span>.</p>
+        <p>The Earth rotates <span class="kw-indigo">once every day</span> (24 hours). As it spins, the Moon seems to travel across the sky.</p>
+        <p>Because the Moon also orbits the Earth, it rises a <em>little bit later</em> each day. So sometimes the Moon is visible in the <strong>day</strong>, and sometimes at <strong>night</strong> — but it is harder to see in daylight!</p>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="card">
+      <div class="card-title"><div class="ct-icon ct-coral">❓</div>Quick Quiz</div>
+
+      <div class="quiz-wrap" id="q0a">
+        <p class="quiz-q">1. The Moon rises in the _____ and sets in the _____.</p>
+        <div class="choices">
+          <button class="ch-btn" onclick="checkQ('q0a','West and East',this)">West and East</button>
+          <button class="ch-btn" onclick="checkQ('q0a','East and West',this)">East and West</button>
+          <button class="ch-btn" onclick="checkQ('q0a','North and South',this)">North and South</button>
+        </div>
+        <div class="quiz-fb" id="q0a-fb"></div>
+        <button class="retry-btn" id="q0a-retry" onclick="resetQ('q0a')">↩ Try Again</button>
+      </div>
+
+      <hr class="retro-divider">
+
+      <div class="quiz-wrap" id="q0b">
+        <p class="quiz-q">2. Why does the Moon appear to move across the sky?</p>
+        <div class="choices">
+          <button class="ch-btn" onclick="checkQ('q0b','The Moon is flying through space very fast',this)">The Moon is flying through space very fast</button>
+          <button class="ch-btn" onclick="checkQ('q0b','The Earth is rotating',this)">The Earth is rotating</button>
+          <button class="ch-btn" onclick="checkQ('q0b','The Sun pushes the Moon',this)">The Sun pushes the Moon</button>
+        </div>
+        <div class="quiz-fb" id="q0b-fb"></div>
+        <button class="retry-btn" id="q0b-retry" onclick="resetQ('q0b')">↩ Try Again</button>
+      </div>
+
+      <div class="done-banner" id="sec0-done">⭐ Brilliant! Section complete!</div>
+      <button class="next-btn" id="sec0-next" onclick="navigate(1)">Next: Model It! →</button>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       SECTION 1 · MODEL IT
+  ══════════════════════════════════════ -->
+  <section class="section" id="sec1">
+    <div class="sec-tag">Section 2</div>
+    <h1 class="sec-title">Model It!</h1>
+    <p class="sec-intro">Scientists use models to understand things they cannot easily see. Let's model the Moon!</p>
+
+    <!-- Supplies -->
+    <div class="card">
+      <div class="card-title"><div class="ct-icon ct-mustard">🧪</div>Think Like a Scientist 1</div>
+      <div class="supplies">
+        <span style="font-size:1.4rem">🔦</span>
+        You will need: a <strong>bright light</strong> &nbsp;&amp;&nbsp; a <strong>white ball on a stick</strong>
+      </div>
+      <ul class="steps-list">
+        <li class="step"><div class="step-num">1</div><div class="step-text">Stand in a darkened room. Put a bright light (like a lamp) on a table.</div></li>
+        <li class="step"><div class="step-num">2</div><div class="step-text">Hold the ball on a stick in front of you, facing the light. This is a <strong class="kw-indigo">New Moon</strong>.</div></li>
+        <li class="step"><div class="step-num">3</div><div class="step-text">Slowly <strong class="kw">turn to your left</strong>. Watch the shadow on the ball change!</div></li>
+        <li class="step"><div class="step-num">4</div><div class="step-text">Say the name of each Moon phase <em>out loud</em> as you see it.</div></li>
+      </ul>
+    </div>
+
+    <!-- Diagram of experiment -->
+    <div class="card">
+      <div class="card-title"><div class="ct-icon ct-teal">👀</div>What Is Happening?</div>
+      <svg id="model-svg" viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF9C4" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#FFF9C4" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="moonHalf" cx="30%" cy="50%" r="60%">
+            <stop offset="0%" stop-color="#FFFDE0"/>
+            <stop offset="55%" stop-color="#D4CC94"/>
+            <stop offset="56%" stop-color="#4A4060"/>
+            <stop offset="100%" stop-color="#2B1B6B"/>
+          </radialGradient>
+        </defs>
+        <rect width="500" height="220" rx="12" fill="#FFF8E0" stroke="#12092E" stroke-width="0"/>
+        <!-- table -->
+        <rect x="30" y="140" width="100" height="8" rx="3" fill="#8D6E3A" stroke="#12092E" stroke-width="2"/>
+        <rect x="50" y="148" width="8" height="50" rx="3" fill="#8D6E3A" stroke="#12092E" stroke-width="2"/>
+        <rect x="105" y="148" width="8" height="50" rx="3" fill="#8D6E3A" stroke="#12092E" stroke-width="2"/>
+        <!-- lamp glow -->
+        <circle cx="80" cy="115" r="50" fill="url(#lampGlow)"/>
+        <!-- lamp body -->
+        <rect x="68" y="108" width="24" height="30" rx="4" fill="#E0E0E0" stroke="#12092E" stroke-width="2"/>
+        <ellipse cx="80" cy="108" rx="16" ry="8" fill="#BDBDBD" stroke="#12092E" stroke-width="2"/>
+        <circle cx="80" cy="108" r="6" fill="#FFF9C4" stroke="#F5C518" stroke-width="1.5"/>
+        <!-- light beam -->
+        <polygon points="96,108 300,60 300,156" fill="#FFF9C4" opacity="0.3"/>
+        <line x1="96" y1="108" x2="300" y2="60" stroke="#F5C518" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6"/>
+        <line x1="96" y1="108" x2="300" y2="156" stroke="#F5C518" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6"/>
+        <!-- Girl (stick figure style) -->
+        <!-- body -->
+        <circle cx="360" cy="95" r="16" fill="#FFCC99" stroke="#12092E" stroke-width="2.5"/>
+        <!-- hair -->
+        <path d="M 346 88 Q 342 70 360 68 Q 378 66 376 88" fill="#8D4E15" stroke="#12092E" stroke-width="2"/>
+        <!-- body -->
+        <rect x="351" y="111" width="18" height="38" rx="6" fill="#C43C18" stroke="#12092E" stroke-width="2.5"/>
+        <!-- left arm -->
+        <line x1="351" y1="120" x2="320" y2="108" stroke="#FFCC99" stroke-width="6" stroke-linecap="round"/>
+        <!-- right arm -->
+        <line x1="369" y1="120" x2="396" y2="108" stroke="#FFCC99" stroke-width="6" stroke-linecap="round"/>
+        <!-- legs -->
+        <line x1="354" y1="149" x2="345" y2="185" stroke="#2B1B6B" stroke-width="7" stroke-linecap="round"/>
+        <line x1="366" y1="149" x2="375" y2="185" stroke="#2B1B6B" stroke-width="7" stroke-linecap="round"/>
+        <!-- stick (arm out to ball) -->
+        <line x1="320" y1="108" x2="285" y2="108" stroke="#8D6E3A" stroke-width="4" stroke-linecap="round"/>
+        <!-- Moon ball on stick (half lit) -->
+        <circle cx="268" cy="108" r="20" fill="#2B1B6B" stroke="#12092E" stroke-width="2.5"/>
+        <path d="M 268 88 Q 290 90 290 108 Q 290 126 268 128 Z" fill="#D4CC94"/>
+        <!-- craters on moon -->
+        <circle cx="278" cy="100" r="4" fill="#B8B076" stroke="#12092E" stroke-width="1"/>
+        <circle cx="280" cy="115" r="3" fill="#B8B076" stroke="#12092E" stroke-width="1"/>
+        <!-- label -->
+        <rect x="232" y="132" width="72" height="18" rx="8" fill="#F5C518" stroke="#12092E" stroke-width="2"/>
+        <text x="268" y="145" font-family="Fredoka One,cursive" font-size="10" fill="#12092E" text-anchor="middle">Moon ball</text>
+        <!-- label lamp -->
+        <rect x="54" y="168" width="52" height="18" rx="8" fill="#00A896" stroke="#12092E" stroke-width="2"/>
+        <text x="80" y="181" font-family="Fredoka One,cursive" font-size="10" fill="#fff" text-anchor="middle">= the Sun</text>
+        <!-- label girl -->
+        <rect x="338" y="188" width="44" height="18" rx="8" fill="#FF5733" stroke="#12092E" stroke-width="2"/>
+        <text x="360" y="201" font-family="Fredoka One,cursive" font-size="10" fill="#fff" text-anchor="middle">= Earth</text>
+        <!-- rotation arrow -->
+        <path d="M 390 130 Q 420 110 410 90" fill="none" stroke="#12092E" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+        <text x="418" y="115" font-family="Fredoka One,cursive" font-size="9" fill="#12092E" text-anchor="middle">turn</text>
+        <text x="418" y="126" font-family="Fredoka One,cursive" font-size="9" fill="#12092E" text-anchor="middle">left!</text>
+      </svg>
+      <div class="card-body">
+        <p>One side of the ball is always in the light. As you turn, you see <em>different amounts</em> of the light side and the dark side. This shows us why the Moon seems to change shape!</p>
+        <p>The <span class="kw-teal">light</span> = the Sun &nbsp;|&nbsp; the <span class="kw">ball</span> = the Moon &nbsp;|&nbsp; <span class="kw-indigo">you</span> = the Earth</p>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="card">
+      <div class="card-title"><div class="ct-icon ct-coral">❓</div>Check Your Understanding</div>
+
+      <div class="quiz-wrap" id="q1a">
+        <p class="quiz-q">1. In the model, what does the bright lamp represent?</p>
+        <div class="choices">
+          <button class="ch-btn" onclick="checkQ('q1a','The Moon',this)">The Moon</button>
+          <button class="ch-btn" onclick="checkQ('q1a','The Sun',this)">The Sun</button>
+          <button class="ch-btn" onclick="checkQ('q1a','A star',this)">A star</button>
+        </div>
+        <div class="quiz-fb" id="q1a-fb"></div>
+        <button class="retry-btn" id="q1a-retry" onclick="resetQ('q1a')">↩ Try Again</button>
+      </div>
+
+      <hr class="retro-divider">
+
+      <div class="quiz-wrap" id="q1b">
+        <p class="quiz-q">2. Why does the ball look different as you turn?</p>
+        <div class="choices">
+          <button class="ch-btn" onclick="checkQ('q1b','The ball changes colour',this)">The ball changes colour</button>
+          <button class="ch-btn" onclick="checkQ('q1b','You see different amounts of the lit and dark side',this)">You see different amounts of the lit and dark side</button>
+          <button class="ch-btn" onclick="checkQ('q1b','The light goes off',this)">The light goes off</button>
+        </div>
+        <div class="quiz-fb" id="q1b-fb"></div>
+        <button class="retry-btn" id="q1b-retry" onclick="resetQ('q1b')">↩ Try Again</button>
+      </div>
+
+      <div class="done-banner" id="sec1-done">⭐ Excellent! You are thinking like a scientist!</div>
+      <button class="next-btn" id="sec1-next" onclick="navigate(2)">Next: Moon Diary →</button>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       SECTION 2 · MOON DIARY
+  ══════════════════════════════════════ -->
+  <section class="section" id="sec2">
+    <div class="sec-tag">Section 3</div>
+    <h1 class="sec-title">Moon Diary</h1>
+    <p class="sec-intro">Scientists record observations in tables. Complete this Moon diary by selecting the missing Moon phases!</p>
+
+    <div class="card">
+      <div class="card-title"><div class="ct-icon ct-mustard">📓</div>Think Like a Scientist 2</div>
+      <div class="card-body">
+        <p>Make a Moon diary by observing and drawing the Moon every day. Record your observations in a table like this.</p>
+        <p style="margin-top:8px;color:#888;font-size:0.82rem"><em>☁️ If it is cloudy, write "Cloudy". 🌙 Find out what time the Moon rises and sets before observing!</em></p>
+      </div>
+    </div>
+
+    <!-- Phase Picker Legend -->
+    <div class="card">
+      <div class="card-title"><div class="ct-icon ct-teal">🗂</div>Phase Picker — tap a phase, then tap an empty cell</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px" id="phase-picker">
+        <!-- Rendered by JS -->
+      </div>
+      <p style="margin-top:8px;font-size:0.78rem;color:#666">Selected: <strong id="selected-phase-label">none</strong></p>
+    </div>
+
+    <!-- Table -->
+    <div class="card" style="overflow-x:auto">
+      <table class="diary-table" id="diary-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Mon 3rd Feb</th>
+            <th>Tue 4th Feb</th>
+            <th>Wed 5th Feb</th>
+            <th>Thu 6th Feb</th>
+            <th>Fri 7th Feb</th>
+            <th>Sat 8th Feb</th>
+            <th>Sun 9th Feb</th>
+          </tr>
+        </thead>
+        <tbody id="diary-body">
+          <!-- filled by JS -->
+        </tbody>
+      </table>
+      <p style="margin-top:10px;font-size:0.78rem;color:#888">
+        <strong>Tip:</strong> Find out what time the Moon rises and sets before trying to observe it. It might be on the other side of the Earth!
+      </p>
+    </div>
+
+    <div class="card" id="enquiry-card">
+      <div class="card-title"><div class="ct-icon ct-indigo">🔬</div>Scientific Enquiry</div>
+      <div class="enquiry-box">
+        💭 What type of scientific enquiry did you use in the Moon diary activity:<br>
+        <em>research, pattern seeking, observing changes over time, fair testing or identification and classification?</em>
+      </div>
+      <div class="quiz-wrap" id="q2a" style="margin-top:12px">
+        <div class="choices">
+          <button class="ch-btn" onclick="checkQ('q2a','Fair testing',this)">Fair testing</button>
+          <button class="ch-btn" onclick="checkQ('q2a','Observing changes over time',this)">Observing changes over time</button>
+          <button class="ch-btn" onclick="checkQ('q2a','Identifying rocks',this)">Identifying rocks</button>
+        </div>
+        <div class="quiz-fb" id="q2a-fb"></div>
+        <button class="retry-btn" id="q2a-retry" onclick="resetQ('q2a')">↩ Try Again</button>
+      </div>
+      <div class="done-banner" id="sec2-done">⭐ Superstar observer! Section complete!</div>
+      <button class="next-btn" id="sec2-next" onclick="navigate(3)">Next: I Can Do It! →</button>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       SECTION 3 · LOOK WHAT I CAN DO
+  ══════════════════════════════════════ -->
+  <section class="section" id="sec3">
+    <div class="sec-tag">Section 4</div>
+    <h1 class="sec-title">Look What I Can Do!</h1>
+    <div class="retro-badge"><span class="rb-icon">🏆</span> Mission Debrief — tick each goal!</div>
+    <p class="sec-intro">Tap each box when you feel confident. Can you tick them all?</p>
+
+    <div class="card">
+      <div class="card-title"><div class="ct-icon ct-mustard">✅</div>Learning Goals</div>
+      <div class="check-list" id="check-list">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span>I can describe the <strong>phases of the Moon</strong>.</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span>I can describe why the Moon <strong>appears to move across the sky</strong> by describing the movement of the Earth and Moon.</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span>I can <strong>learn science from different types of model</strong> (diagrams, physical models).</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span>I can <strong>record observations in a table</strong>.</span>
+        </div>
+      </div>
+      <div class="score-banner" id="score-banner">🚀 Amazing work, Space Scientist! 🚀</div>
+    </div>
+
+    <!-- Recap card -->
+    <div class="card" style="background:linear-gradient(135deg,#E8F4F8,#D0EFF7);border-color:var(--teal)">
+      <div class="card-title" style="color:var(--teal2)"><div class="ct-icon ct-teal">📝</div>Quick Recap</div>
+      <div class="card-body">
+        <p>✦ The Moon rises in the <span class="kw">east</span> and sets in the <span class="kw">west</span>.</p>
+        <p>✦ This is because the <span class="kw-teal">Earth rotates</span> (turns) once every day.</p>
+        <p>✦ The Moon <span class="kw-indigo">orbits the Earth</span>, so it rises a little later each day.</p>
+        <p>✦ Models help us understand science — even a ball and a lamp!</p>
+        <p>✦ Scientists <span class="kw">record observations</span> carefully in tables.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ── STATE ── */
+const state = {
+  current: 0,
+  done: [false,false,false,false],
+  quizAnswered: {},   // qId -> bool correct
+  diaryFilled: {4:null,5:null,6:null},  // col index -> true when correct
+  selectedPhase: null,
+  checkCount: 0
+};
+
+/* ── CORRECT ANSWERS ── */
+const answers = {
+  q0a: 'East and West',
+  q0b: 'The Earth is rotating',
+  q1a: 'The Sun',
+  q1b: 'You see different amounts of the lit and dark side',
+  q2a: 'Observing changes over time'
+};
+
+/* ── SECTION QUIZ REQUIREMENTS ── */
+const sectionQuizzes = {
+  0: ['q0a','q0b'],
+  1: ['q1a','q1b'],
+  2: ['q2a']
+};
+
+/* ── PHASES DATA ── */
+const phases = [
+  {key:'waxing-crescent', label:'Waxing Crescent', svg: phaseSVG('waxing-crescent')},
+  {key:'first-quarter',   label:'First Quarter',   svg: phaseSVG('first-quarter')},
+  {key:'waxing-gibbous',  label:'Waxing Gibbous',  svg: phaseSVG('waxing-gibbous')},
+  {key:'full-moon',       label:'Full Moon',        svg: phaseSVG('full-moon')},
+  {key:'waning-crescent', label:'Waning Crescent',  svg: phaseSVG('waning-crescent')},
+  {key:'cloudy',          label:'Cloudy',           svg: cloudySVG()}
+];
+
+/* pre-filled diary data */
+const diaryData = [
+  // [phase-key, rise, set]
+  ['waxing-crescent','4.20am','12.00pm'],   // Mon col 1
+  ['waxing-crescent','5.21am','12.50pm'],   // Tue col 2
+  ['cloudy',         '6.10am','1.49pm'],    // Wed col 3
+  ['first-quarter',  '6.48am','2.55pm'],    // Thu col 4
+  [null,             '7.24am','3.58pm'],    // Fri col 5 — EMPTY
+  [null,             '8.02am','5.01pm'],    // Sat col 6 — EMPTY (target: waxing-gibbous)
+  [null,             '8.45am','6.06pm'],    // Sun col 7 — EMPTY (target: waxing-gibbous)
+];
+const emptyTargets = {4:'waxing-gibbous', 5:'full-moon', 6:'waxing-gibbous'};
+
+/* ── STARS ── */
+function buildStars(){
+  const sf = document.getElementById('starfield');
+  for(let i=0;i<45;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const sz=4+Math.random()*10;
+    s.style.cssText=`
+      width:${sz}px;height:${sz}px;
+      left:${Math.random()*100}%;top:${Math.random()*100}%;
+      --td:${1.5+Math.random()*3}s;
+      animation-delay:${Math.random()*3}s;
+      opacity:${0.4+Math.random()*0.6};
+    `;
+    sf.appendChild(s);
+  }
+}
+
+/* ── SVG HELPERS ── */
+function phaseSVG(key){
+  const c='<circle cx="22" cy="22" r="19" ';
+  const dark=`fill="#2B1B6B" stroke="#12092E" stroke-width="2"/>`;
+  const lit=`fill="#D4CC94" stroke="#12092E" stroke-width="2"/>`;
+  let inner='';
+  switch(key){
+    case 'waxing-crescent':
+      inner=`${c}${dark}<path d="M22 3 Q38 12 38 22 Q38 32 22 41 Q30 32 30 22 Q30 12 22 3Z" fill="#D4CC94"/>`;break;
+    case 'first-quarter':
+      inner=`${c}${dark}<path d="M22 3 Q41 3 41 22 Q41 41 22 41 Z" fill="#D4CC94"/>`;break;
+    case 'waxing-gibbous':
+      inner=`${c}${lit}<path d="M22 3 Q5 3 5 22 Q5 41 22 41 Q14 32 14 22 Q14 12 22 3Z" fill="#2B1B6B"/>`;break;
+    case 'full-moon':
+      inner=`${c}${lit}`;break;
+    case 'waning-crescent':
+      inner=`${c}${dark}<path d="M22 3 Q6 12 6 22 Q6 32 22 41 Q14 32 14 22 Q14 12 22 3Z" fill="#D4CC94"/>`;break;
+    default: inner=`${c}${dark}`;
+  }
+  // add craters on lit phases
+  inner+=`<circle cx="26" cy="16" r="3" fill="rgba(0,0,0,0.15)" stroke="rgba(0,0,0,0.2)" stroke-width="0.8"/>
+           <circle cx="18" cy="26" r="2.2" fill="rgba(0,0,0,0.15)" stroke="rgba(0,0,0,0.2)" stroke-width="0.8"/>`;
+  return `<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" class="phase-mini-svg">${inner}</svg>`;
+}
+
+function cloudySVG(){
+  return `<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" class="phase-mini-svg">
+    <circle cx="22" cy="22" r="19" fill="#78909C" stroke="#12092E" stroke-width="2"/>
+    <ellipse cx="16" cy="26" rx="9" ry="6" fill="#B0BEC5"/>
+    <ellipse cx="24" cy="22" rx="11" ry="7" fill="#CFD8DC"/>
+    <ellipse cx="30" cy="26" rx="8" ry="5" fill="#B0BEC5"/>
+    <ellipse cx="22" cy="30" rx="13" ry="5" fill="#CFD8DC"/>
+  </svg>`;
+}
+
+/* ── DIARY TABLE ── */
+function buildDiary(){
+  const tbody = document.getElementById('diary-body');
+  // Row 1: Moon drawing
+  let row1='<tr><td class="row-label">Observation</td>';
+  diaryData.forEach((d,i)=>{
+    if(d[0]===null){
+      row1+=`<td class="phase-pick" data-col="${i}" onclick="placePhaseDiary(${i})"><span style="font-size:1.4rem">?</span><br><span style="font-size:0.7rem;color:#aaa">tap to fill</span></td>`;
+    } else {
+      const ph=phases.find(p=>p.key===d[0]);
+      row1+=`<td class="filled">${ph?ph.svg:''}<span style="font-size:0.7rem">${ph?ph.label:''}</span></td>`;
+    }
+  });
+  row1+='</tr>';
+
+  // Row 2: Rise/Set times
+  let row2='<tr><td class="row-label">Rises / Sets</td>';
+  diaryData.forEach(d=>{
+    row2+=`<td class="time-cell">${d[1]}<br>${d[2]}</td>`;
+  });
+  row2+='</tr>';
+
+  tbody.innerHTML=row1+row2;
+}
+
+function buildPhasePicker(){
+  const picker=document.getElementById('phase-picker');
+  picker.innerHTML=phases.map(p=>`
+    <div class="phase-pick-btn" id="pp-${p.key}" data-key="${p.key}" onclick="selectPhase('${p.key}','${p.label}')"
+      style="cursor:pointer;padding:6px 10px;border:3px solid #12092E;border-radius:12px;
+             background:#fff;text-align:center;font-family:'Fredoka One',cursive;font-size:0.7rem;
+             transition:background .15s;min-width:72px">
+      ${p.svg}
+      <div>${p.label}</div>
+    </div>
+  `).join('');
+}
+
+function selectPhase(key,label){
+  state.selectedPhase=key;
+  document.getElementById('selected-phase-label').textContent=label;
+  document.querySelectorAll('.phase-pick-btn').forEach(el=>{
+    el.style.background = el.dataset.key===key ? '#F5C518' : '#fff';
+  });
+  toast('Selected: '+label);
+}
+
+function placePhaseDiary(colIdx){
+  if(!state.selectedPhase){toast('⬅ Pick a phase first!');return;}
+  const target=emptyTargets[colIdx];
+  if(!target){return;}
+  const cell=document.querySelector(`td[data-col="${colIdx}"]`);
+  if(!cell||cell.classList.contains('phase-done'))return;
+  const ph=phases.find(p=>p.key===state.selectedPhase);
+  if(!ph)return;
+  // Check correctness
+  if(state.selectedPhase===target){
+    cell.innerHTML=`${ph.svg}<span style="font-size:0.7rem">${ph.label}</span>`;
+    cell.classList.remove('phase-pick');cell.classList.add('phase-done');
+    cell.style.background='#AAFCD4';
+    cell.onclick=null;
+    toast('✓ Correct!');
+    state.diaryFilled[colIdx]=true;
+    checkDiaryComplete();
+    checkSec2Complete();
+  } else {
+    cell.classList.add('shake');
+    setTimeout(()=>cell.classList.remove('shake'),500);
+    toast('Not quite — try another phase!');
+  }
+}
+
+function checkDiaryComplete(){
+  const done=Object.values(state.diaryFilled).every(v=>v===true);
+  if(done){
+    toast('🌙 Diary complete! Now answer the question below.');
+    document.getElementById('enquiry-card').scrollIntoView({behavior:'smooth'});
+  }
+}
+
+function checkSec2Complete(){
+  const diaryDone=Object.values(state.diaryFilled).every(v=>v===true);
+  const quizDone=state.quizAnswered['q2a']===true;
+  if(diaryDone && quizDone && !state.done[2]){
+    state.done[2]=true;
+    document.getElementById('dot2').classList.add('done');
+    document.getElementById('sec2-done').style.display='block';
+    document.getElementById('sec2-next').style.display='inline-block';
+    toast('🎉 Section complete!');
+  }
+}
+
+/* ── QUIZ LOGIC ── */
+window.checkQ=function(qId,choice,btn){
+  if(state.quizAnswered[qId]!==undefined)return;
+  const correct=answers[qId]===choice;
+  state.quizAnswered[qId]=correct;
+  const fb=document.getElementById(qId+'-fb');
+  const retry=document.getElementById(qId+'-retry');
+  const wrap=document.getElementById(qId);
+  wrap.querySelectorAll('.ch-btn').forEach(b=>b.disabled=true);
+  if(correct){
+    btn.classList.add('correct');
+    fb.innerHTML='✅ Correct!';fb.className='quiz-fb ok';
+    toast('🌟 Correct! Well done!');
+    checkSectionComplete(state.current);
+  } else {
+    btn.classList.add('incorrect');
+    btn.classList.add('shake');
+    setTimeout(()=>btn.classList.remove('shake'),500);
+    fb.innerHTML='❌ Not quite — try again!';fb.className='quiz-fb no';
+    if(retry)retry.style.display='inline-block';
+    toast('Almost! Give it another go.');
+  }
+};
+
+window.resetQ=function(qId){
+  delete state.quizAnswered[qId];
+  const wrap=document.getElementById(qId);
+  wrap.querySelectorAll('.ch-btn').forEach(b=>{
+    b.disabled=false;b.className='ch-btn';
+  });
+  const fb=document.getElementById(qId+'-fb');
+  fb.innerHTML='';fb.className='quiz-fb';
+  const retry=document.getElementById(qId+'-retry');
+  if(retry)retry.style.display='none';
+};
+
+function checkSectionComplete(idx){
+  if(idx===2){checkSec2Complete();return;}
+  const qs=sectionQuizzes[idx];
+  if(!qs)return;
+  const allCorrect=qs.every(q=>state.quizAnswered[q]===true);
+  if(allCorrect && !state.done[idx]){
+    state.done[idx]=true;
+    const dot=document.getElementById('dot'+idx);
+    if(dot)dot.classList.add('done');
+    const banner=document.getElementById('sec'+idx+'-done');
+    if(banner)banner.style.display='block';
+    const nextBtn=document.getElementById('sec'+idx+'-next');
+    if(nextBtn)nextBtn.style.display='inline-block';
+    toast('🎉 Section complete!');
+  }
+}
+
+/* ── CHECKLIST ── */
+window.toggleCheck=function(el){
+  el.classList.toggle('ticked');
+  const box=el.querySelector('.check-box');
+  box.textContent = el.classList.contains('ticked') ? '✓' : '';
+  const ticked=document.querySelectorAll('.check-item.ticked').length;
+  const total=document.querySelectorAll('.check-item').length;
+  const banner=document.getElementById('score-banner');
+  if(ticked===total){
+    banner.style.display='block';
+    if(!state.done[3]){state.done[3]=true;document.getElementById('dot3').classList.add('done');}
+    toast('🚀 You completed the lesson!');
+  } else {
+    banner.style.display='none';
+  }
+};
+
+/* ── NAVIGATE ── */
+window.navigate=function(idx){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec'+idx).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>{
+    b.classList.toggle('active',i===idx);
+  });
+  state.current=idx;
+  document.getElementById('main').scrollTo({top:0,behavior:'smooth'});
+};
+
+/* ── TOAST ── */
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer=setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+/* ── ANIMATE ARC MOON ── */
+function animateArcMoon(){
+  const g=document.getElementById('arc-moon-group');
+  if(!g)return;
+  // Ellipse centred on the ground line (y=165), rx=230, ry=148
+  // angle -π (east,x=50,y=165) → -π/2 (peak,x=280,y=17) → 0 (west,x=510,y=165)
+  const cx=280, cy=165, rx=230, ry=148;
+  let t=0;
+  function frame(){
+    t+=0.005;
+    const angle = -Math.PI + (t % Math.PI);
+    const x = cx + rx * Math.cos(angle);
+    const y = cy + ry * Math.sin(angle);
+    g.setAttribute('transform',`translate(${x},${y})`);
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded',function(){
+  buildStars();
+  buildPhasePicker();
+  buildDiary();
+  animateArcMoon();
+});
+
+})();
+</script>
+</body>
+</html>
